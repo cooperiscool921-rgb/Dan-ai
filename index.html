@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b14">
+  <title>DAN AI — Ask Anything</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b14;--panel:#111625;--panel2:#171f31;--line:#263149;--text:#f4f6ff;--muted:#9aa7bf;--purple:#9b7cff;--cyan:#5de1e6}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29204d 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    .app{max-width:900px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:0 16px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b14eF;backdrop-filter:blur(14px);z-index:2}
+    .brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#9b7cff,#4bcbda);display:grid;place-items:center;color:#080b14;font-weight:900;font-size:21px;box-shadow:0 8px 30px #7655da55}
+    h1{font-size:18px;line-height:1.1;margin:0;letter-spacing:.3px}.sub{color:var(--muted);font-size:11px;letter-spacing:1.5px;margin-top:4px}
+    .status{font-size:11px;color:#8ce5b5;border:1px solid #285a47;background:#10251f;padding:6px 9px;border-radius:99px}
+    main{flex:1;display:flex;flex-direction:column;padding:24px 0 16px}.welcome{text-align:center;margin:8vh auto 24px;max-width:600px}.orb{width:76px;height:76px;border-radius:25px;margin:0 auto 18px;background:linear-gradient(135deg,#9b7cff,#5de1e6);display:grid;place-items:center;color:#090b14;font-size:32px;font-weight:900;box-shadow:0 15px 55px #7655da55}
+    h2{font-size:clamp(25px,6vw,36px);margin:0 0 9px;letter-spacing:-1px}.welcome p{color:var(--muted);margin:0 auto;max-width:490px}
+    .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}.chip{border:1px solid var(--line);background:#12192a;color:#cbd5ea;border-radius:99px;padding:8px 12px;font-size:12px}
+    #messages{display:flex;flex-direction:column;gap:15px;padding-bottom:12px}.msg{max-width:88%;padding:13px 15px;border-radius:17px;white-space:pre-wrap;overflow-wrap:anywhere}.user{align-self:flex-end;background:linear-gradient(135deg,#5d4ba8,#5140a0);border-bottom-right-radius:5px}.assistant{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:5px}.who{font-size:10px;letter-spacing:1.3px;color:#b9aaff;margin-bottom:5px;font-weight:700}.msg a{color:var(--cyan)}.typing{color:var(--muted);font-size:13px;padding:5px}
+    .composer-wrap{position:sticky;bottom:0;padding:12px 0 max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#090b14 22%)}
+    .tools{display:flex;justify-content:space-between;align-items:center;margin:0 4px 9px;color:var(--muted);font-size:12px}.toggle{display:flex;align-items:center;gap:7px}.toggle input{accent-color:var(--purple);width:16px;height:16px}
+    .composer{display:flex;gap:9px;align-items:flex-end;background:var(--panel);border:1px solid #35415c;border-radius:19px;padding:9px;box-shadow:0 12px 40px #0005}
+    textarea{flex:1;resize:none;max-height:150px;min-height:42px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:9px 5px}textarea::placeholder{color:#78859e}
+    button{border:0;cursor:pointer;font:inherit}.send{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#9b7cff,#5de1e6);color:#090b14;font-size:19px;font-weight:900}.send:disabled{opacity:.45;cursor:wait}
+    .foot{font-size:10px;color:#75819a;text-align:center;margin-top:9px}.actions{display:flex;gap:8px}.ghost{background:transparent;color:var(--muted);font-size:12px;padding:6px}
+    @media(min-width:700px){.app{padding:0 28px}.welcome{margin-top:10vh}.msg{max-width:78%}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="logo">D</div><div><h1>DAN AI</h1><div class="sub">ASK • BUILD • EXPLORE</div></div></div>
+    <div class="actions"><button class="ghost" id="clearBtn">New chat</button><span class="status">● AI READY</span></div>
+  </header>
+  <main>
+    <section class="welcome" id="welcome">
+      <div class="orb">D</div>
+      <h2>What are we doing today?</h2>
+      <p>A real AI assistant for coding, learning, research and exploring the world. Ask a question to get started.</p>
+      <div class="chips">
+        <button class="chip" data-prompt="Build me a complete responsive website. Ask what it should be about if needed, then provide the full HTML, CSS and JavaScript.">🌐 Make a website</button>
+        <button class="chip" data-prompt="Suggest a tasty, easy recipe and include ingredients and clear steps.">🍳 Find a recipe</button>
+        <button class="chip" data-prompt="Help me research a device's security, firmware compatibility, and safe homebrew options. Be clear about what is verified.">🔓 Security Lab</button>
+        <button class="chip" data-prompt="Help me write, debug, or explain code.">💻 Write code</button>
+        <button class="chip" data-prompt="Help me find places in a location I provide. Ask me for the city or area if needed.">📍 Find places</button>
+        <button class="chip" data-prompt="Research this topic and distinguish verified facts from uncertainty.">🔎 Research</button>
+      </div>
+    </section>
+    <section id="messages" aria-live="polite"></section>
+  </main>
+  <div class="composer-wrap">
+    <div class="tools"><label class="toggle"><input id="webToggle" type="checkbox" checked> Search the web for current information</label><span id="counter">0 / 4000</span></div>
+    <form class="composer" id="chatForm"><textarea id="prompt" maxlength="4000" rows="1" placeholder="Message DAN..." autocomplete="off"></textarea><button class="send" id="sendBtn" aria-label="Send">➤</button></form>
+    <div class="foot">DAN can make mistakes. Check important information. Web search is optional.</div>
+  </div>
+</div>
+<script>
+const messagesEl=document.getElementById('messages'),welcome=document.getElementById('welcome'),input=document.getElementById('prompt'),sendBtn=document.getElementById('sendBtn');
+let history=[];
+try{history=JSON.parse(localStorage.getItem('dan-history')||'[]').slice(-16)}catch{history=[]}
+function render(){
+  messagesEl.innerHTML='';
+  welcome.style.display=history.length?'none':'block';
+  for(const m of history){const div=document.createElement('div');div.className='msg '+(m.role==='user'?'user':'assistant');
+    if(m.role!=='user'){const who=document.createElement('div');who.className='who';who.textContent='DAN';div.appendChild(who)}
+    const body=document.createElement('div');body.textContent=m.content;div.appendChild(body);messagesEl.appendChild(div)}
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+function save(){localStorage.setItem('dan-history',JSON.stringify(history.slice(-16)))}
+function fit(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,150)+'px';document.getElementById('counter').textContent=input.value.length+' / 4000'}
+input.addEventListener('input',fit);
+document.getElementById('clearBtn').onclick=()=>{history=[];save();render();input.focus()};
+document.querySelectorAll('[data-prompt]').forEach(button=>button.addEventListener('click',()=>{
+  input.value=button.dataset.prompt;fit();input.focus();
+}));
+document.getElementById('chatForm').addEventListener('submit',async e=>{
+ e.preventDefault();const text=input.value.trim();if(!text||sendBtn.disabled)return;
+ history.push({role:'user',content:text});input.value='';fit();save();render();sendBtn.disabled=true;
+ const loading=document.createElement('div');loading.className='typing';loading.textContent='DAN is thinking…';messagesEl.appendChild(loading);
+ try{
+  const res=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history,webSearch:document.getElementById('webToggle').checked})});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||'Request failed');
+  history.push({role:'assistant',content:data.reply||'I did not receive a text response.'});save();
+ }catch(err){history.push({role:'assistant',content:'Sorry — '+err.message+'. Check that the site is deployed and the server API key is configured.'});save()}
+ finally{sendBtn.disabled=false;render();input.focus()}
+});
+render();fit();
+</script>
+</body>
+</html>
